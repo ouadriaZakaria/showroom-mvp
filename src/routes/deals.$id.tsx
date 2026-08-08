@@ -98,7 +98,14 @@ function DealDetail() {
           deal_id: id,
           type: kind,
           number: docNumber,
-          snapshot: snapshotFor(kind),
+          snapshot: {
+            client: c.name,
+            vehicle: `${v.make} ${v.model} ${v.year}`,
+            vin: v.vin,
+            agreed_price: Number(d.agreed_price),
+            total_paid: totalPaid,
+            remaining,
+          },
           created_by: session?.user.id ?? null,
         })
         .select()
