@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ClientsIndexRouteImport } from './routes/clients.index'
+import { Route as ClientsIdRouteImport } from './routes/clients.$id'
+import { Route as DealsIndexRouteImport } from './routes/deals.index'
+import { Route as DealsIdRouteImport } from './routes/deals.$id'
+import { Route as InventoryIndexRouteImport } from './routes/inventory.index'
+import { Route as InventoryIdRouteImport } from './routes/inventory.$id'
+import { Route as InventoryNewRouteImport } from './routes/inventory.new'
+import { Route as InventoryEditIdRouteImport } from './routes/inventory.edit.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientsIndexRoute = ClientsIndexRouteImport.update({
+  id: '/clients/',
+  path: '/clients/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientsIdRoute = ClientsIdRouteImport.update({
+  id: '/clients/$id',
+  path: '/clients/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DealsIndexRoute = DealsIndexRouteImport.update({
+  id: '/deals/',
+  path: '/deals/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DealsIdRoute = DealsIdRouteImport.update({
+  id: '/deals/$id',
+  path: '/deals/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventoryIndexRoute = InventoryIndexRouteImport.update({
+  id: '/inventory/',
+  path: '/inventory/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventoryIdRoute = InventoryIdRouteImport.update({
+  id: '/inventory/$id',
+  path: '/inventory/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventoryNewRoute = InventoryNewRouteImport.update({
+  id: '/inventory/new',
+  path: '/inventory/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventoryEditIdRoute = InventoryEditIdRouteImport.update({
+  id: '/inventory/edit/$id',
+  path: '/inventory/edit/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/clients/$id': typeof ClientsIdRoute
+  '/deals/$id': typeof DealsIdRoute
+  '/inventory/$id': typeof InventoryIdRoute
+  '/inventory/new': typeof InventoryNewRoute
+  '/clients/': typeof ClientsIndexRoute
+  '/deals/': typeof DealsIndexRoute
+  '/inventory/': typeof InventoryIndexRoute
+  '/inventory/edit/$id': typeof InventoryEditIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/clients/$id': typeof ClientsIdRoute
+  '/deals/$id': typeof DealsIdRoute
+  '/inventory/$id': typeof InventoryIdRoute
+  '/inventory/new': typeof InventoryNewRoute
+  '/clients': typeof ClientsIndexRoute
+  '/deals': typeof DealsIndexRoute
+  '/inventory': typeof InventoryIndexRoute
+  '/inventory/edit/$id': typeof InventoryEditIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/clients/$id': typeof ClientsIdRoute
+  '/deals/$id': typeof DealsIdRoute
+  '/inventory/$id': typeof InventoryIdRoute
+  '/inventory/new': typeof InventoryNewRoute
+  '/clients/': typeof ClientsIndexRoute
+  '/deals/': typeof DealsIndexRoute
+  '/inventory/': typeof InventoryIndexRoute
+  '/inventory/edit/$id': typeof InventoryEditIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/clients/$id'
+    | '/deals/$id'
+    | '/inventory/$id'
+    | '/inventory/new'
+    | '/clients/'
+    | '/deals/'
+    | '/inventory/'
+    | '/inventory/edit/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/clients/$id'
+    | '/deals/$id'
+    | '/inventory/$id'
+    | '/inventory/new'
+    | '/clients'
+    | '/deals'
+    | '/inventory'
+    | '/inventory/edit/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth'
+    | '/clients/$id'
+    | '/deals/$id'
+    | '/inventory/$id'
+    | '/inventory/new'
+    | '/clients/'
+    | '/deals/'
+    | '/inventory/'
+    | '/inventory/edit/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
+  ClientsIdRoute: typeof ClientsIdRoute
+  DealsIdRoute: typeof DealsIdRoute
+  InventoryIdRoute: typeof InventoryIdRoute
+  InventoryNewRoute: typeof InventoryNewRoute
+  ClientsIndexRoute: typeof ClientsIndexRoute
+  DealsIndexRoute: typeof DealsIndexRoute
+  InventoryIndexRoute: typeof InventoryIndexRoute
+  InventoryEditIdRoute: typeof InventoryEditIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,22 +169,84 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clients/': {
+      id: '/clients/'
+      path: '/clients'
+      fullPath: '/clients/'
+      preLoaderRoute: typeof ClientsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clients/$id': {
+      id: '/clients/$id'
+      path: '/clients/$id'
+      fullPath: '/clients/$id'
+      preLoaderRoute: typeof ClientsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/deals/': {
+      id: '/deals/'
+      path: '/deals'
+      fullPath: '/deals/'
+      preLoaderRoute: typeof DealsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/deals/$id': {
+      id: '/deals/$id'
+      path: '/deals/$id'
+      fullPath: '/deals/$id'
+      preLoaderRoute: typeof DealsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventory/': {
+      id: '/inventory/'
+      path: '/inventory'
+      fullPath: '/inventory/'
+      preLoaderRoute: typeof InventoryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventory/$id': {
+      id: '/inventory/$id'
+      path: '/inventory/$id'
+      fullPath: '/inventory/$id'
+      preLoaderRoute: typeof InventoryIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventory/new': {
+      id: '/inventory/new'
+      path: '/inventory/new'
+      fullPath: '/inventory/new'
+      preLoaderRoute: typeof InventoryNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventory/edit/$id': {
+      id: '/inventory/edit/$id'
+      path: '/inventory/edit/$id'
+      fullPath: '/inventory/edit/$id'
+      preLoaderRoute: typeof InventoryEditIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
+  ClientsIdRoute: ClientsIdRoute,
+  DealsIdRoute: DealsIdRoute,
+  InventoryIdRoute: InventoryIdRoute,
+  InventoryNewRoute: InventoryNewRoute,
+  ClientsIndexRoute: ClientsIndexRoute,
+  DealsIndexRoute: DealsIndexRoute,
+  InventoryIndexRoute: InventoryIndexRoute,
+  InventoryEditIdRoute: InventoryEditIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
