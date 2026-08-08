@@ -166,7 +166,7 @@ function InventoryPage() {
               params={{ id: v.id }}
               className="overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-sm"
             >
-              <VehiclePhoto path={v.photos?.[0]} alt={`${v.make} ${v.model}`} className="h-36 w-full" />
+              <VehiclePhoto path={v.photos?.[0] ?? null} alt={`${v.make} ${v.model}`} className="h-36 w-full" />
               <div className="space-y-1 p-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="truncate text-sm font-medium">
