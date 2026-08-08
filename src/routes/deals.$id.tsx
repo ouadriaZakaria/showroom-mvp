@@ -61,7 +61,6 @@ function DealDetail() {
         amount: Number(dep.amount),
         method: dep.method,
         paid_at: dep.date,
-        created_by: session?.user.id ?? null,
       });
       if (error) throw error;
     },
@@ -74,7 +73,7 @@ function DealDetail() {
   });
 
   const setStage = useMutation({
-    mutationFn: async (stage: string) => {
+    mutationFn: async (stage: (typeof stages)[number]) => {
       const { error } = await supabase.from("deals").update({ stage }).eq("id", id);
       if (error) throw error;
     },
@@ -95,7 +94,13 @@ function DealDetail() {
     mutationFn: async (kind: DocKind) => {
       const { data: row, error } = await supabase
         .from("documents")
-        .insert({ deal_id: id, kind, created_by: session?.user.id ?? null })
+        .insert({
+          deal_id: id,
+          type: kind,
+          number: docNumber,
+          snapshot: snapshotFor(kind),
+          created_by: session?.user.id ?? null,
+        })
         .select()
         .single();
       if (error) throw error;
@@ -153,7 +158,7 @@ function DealDetail() {
               className="h-9 rounded-md border bg-background px-2 text-sm"
               value={d.stage}
               disabled={d.cancelled}
-              onChange={(e) => setStage.mutate(e.target.value)}
+              onChange={(e) => setStage.mutate(e.target.value as (typeof stages)[number])}
             >
               {stages.map((s) => (
                 <option key={s} value={s}>
@@ -278,7 +283,7 @@ function DealDetail() {
               <ul className="mt-3 space-y-1 border-t pt-3 text-xs text-muted-foreground">
                 {data.documents.map((doc) => (
                   <li key={doc.id} className="flex justify-between">
-                    <span>{t(doc.kind as TKey)}</span>
+                    <span>{t(doc.type as TKey)}</span>
                     <span>{formatDate(doc.created_at, lang)}</span>
                   </li>
                 ))}
