@@ -1,73 +1,71 @@
-# AutoDeal Manager
+# Showroom MVP
 
-Build a car showroom management web app (MVP) for the Algerian market.
+Car showroom management MVP: vehicle inventory, clients and deals.
 
-STACK
+## Pages
 
-- Monorepo (pnpm workspaces)
+- `/`
+- `/auth`
+- `/clients`
+- `/clients/:id`
+- `/deals`
+- `/deals/:id`
+- `/inventory`
+- `/inventory/:id`
+- `/inventory/edit/:id`
+- `/inventory/new`
 
-- Backend: Express + TypeScript, PostgreSQL, Drizzle ORM
+## Tech stack
 
-- Frontend: React + Vite + TypeScript, Tailwind CSS
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- TanStack Start
+- TanStack Router
+- TanStack Query
+- Supabase
+- Recharts
+- Zod
+- React Hook Form
+- shadcn/ui (Radix UI)
 
-- Auth: session/JWT-based, role-based access (admin, sales_agent, accountant)
+## Data model
 
-- i18n: French and Arabic (RTL layout switch), currency formatted as DZD
+Supabase (Postgres) tables:
 
-CORE ENTITIES
+- `profiles`
+- `user_roles`
+- `vehicles`
+- `clients`
+- `deals`
+- `deposits`
+- `documents`
 
-- Vehicle: VIN, make, model, year, color, options[], cost_price, sale_price,
+## Getting started
 
-  status (in_stock | reserved | sold | delivered), photos[], created_at
+```bash
+git clone https://github.com/ouadriaZakaria/showroom-mvp.git
+cd showroom-mvp
+npm install
+cp .env.example .env   # then fill in the values
+npm run dev
+```
 
-- Client: name, phone, source, notes
+Environment variables:
 
-- Deal: links vehicle + client, stage (quote | deposit | contract | paid | delivered),
+- `SUPABASE_PROJECT_ID`
+- `SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_URL`
+- `VITE_SUPABASE_PROJECT_ID`
+- `VITE_SUPABASE_PUBLISHABLE_KEY`
+- `VITE_SUPABASE_URL`
 
-  agreed_price, deposits (array of amount/date/method), created_by (user)
+## Scripts
 
-- Document: type (devis | bon_de_commande | contrat | recu_acompte | facture),
-
-  linked deal_id, generated PDF, includes VAT-on-margin calculation for used vehicles
-
-- User: name, role, showroom_id
-
-CORE SCREENS
-
-1. Inventory list/grid (filter by status, make, model, price range) + vehicle detail page
-
-2. Add/edit vehicle form (with photo upload)
-
-3. Client list + client detail (deal history)
-
-4. Deal pipeline view (kanban by stage: quote → deposit → contract → paid → delivered)
-
-5. Deal detail page: record deposits, generate documents, change stage
-
-6. Dashboard: stock value, deals by stage, sales this week/month
-
-7. Login + role-based navigation (accountant sees read-only deal/payment data)
-
-RULES
-
-- A vehicle can only be "reserved" if linked to an active deal; releasing/cancelling a deal returns it to "in_stock"
-
-- Deposits accumulate against a deal; deal only moves to "paid" when sum(deposits) >= agreed_price
-
-- Document generation (PDF) pulls live data from the linked deal/vehicle/client — no manual retyping
-
-- VAT-on-margin calc: tax base = sale_price − cost_price (not full sale_price) for used-vehicle invoices
-
-DESIGN
-
-- Clean, dense data tables over decorative UI — this is a daily-use tool for sales staff, not a marketing site
-
-- Mobile-responsive (sales agents may use tablets on the showroom floor)
-
-- Arabic RTL toggle must mirror layout, not just flip text direction
-
-Do NOT build: import/container tracking, multi-branch support, payment gateway integration,
-
-public-facing listing pages, WhatsApp automation. Keep this strictly to the MVP scope above.
-
-use the style and the design of https://lovable.dev/projects/e95d66b1-891b-487b-954a-450f5e54f0bf this project
+- `npm run dev`
+- `npm run build`
+- `npm run build:dev`
+- `npm run preview`
+- `npm run lint`
+- `npm run format`
